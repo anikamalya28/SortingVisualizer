@@ -44,8 +44,8 @@ public class ShellSort implements SortAlgorithm {
         while (h > 1) {
             for (int i = 0; i < arr.size() - h; i += h) {
                 for (int j = 0; j < h; j++) {
-                    if (arr.less(i + j + h, i + j)) {
-                        arr.swap(i + j + h, i + j);
+                    if (arr.less(i + j + h-1, i + j)) {
+                        arr.swap(i + j + h-1, i + j);
                     }
                 }
                 arr.mark("h=" + h);
