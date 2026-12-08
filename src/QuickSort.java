@@ -36,7 +36,7 @@ public class QuickSort implements SortAlgorithm {
         if (lo >= hi) return; // 0 or 1 item: already        sorted (base case)
     // TODO 1: Partition lo..hi and save the pivot's final spot in p.
     // Replace "lo" below with a call to partition.
-        int p = lo;
+        int p = partition(arr, lo, hi);
         arr.mark("lo=" + lo + " p=" + p + " hi=" + hi); // one trace-table row per partition (keep this)
         quickSort(arr, lo, p-1);
         quickSort(arr, p+1, hi);
@@ -60,6 +60,27 @@ public class QuickSort implements SortAlgorithm {
 // Use only arr.less and arr.swap, so the visualizer counts your work.
 // Both fingers must STOP on an item equal to the pivot (that's what    keeps quicksort fast).
     private int partition(SortArray arr, int lo, int hi) {
-        return lo; // DELETE this line once you've written partition.
+        int pivot = lo;
+        int i = lo;
+        int j = hi+1;
+        while (i < j) {
+            ++i;
+            j--;
+            while (i < hi && arr.less(i, pivot)) {
+                i++;
+            }
+            while (j > lo && arr.less(pivot, j)) {
+                j--;
+            }
+
+            if (i < j) {
+                arr.swap(i, j);
+            }
+            if (i >= j) {
+                arr.swap(pivot, j);
+            }
+        }
+
+        return j; // DELETE this line once you've written partition.
     }
 }
