@@ -42,15 +42,18 @@ public class QuickSort3Way implements SortAlgorithm {
         // TODO 1: Partition lo..hi. partition returns two numbers, {lt, gt}:
         //         the equal part runs from lt to gt.
         //         Replace {lo, hi} below with a call to partition.
-        int[] eq = {lo, hi};
+        int[] eq = partition(arr,lo, hi);
         int lt = eq[0];
         int gt = eq[1];
+
 
         arr.mark("lo=" + lo + " lt=" + lt + " gt=" + gt + " hi=" + hi);   // one trace-table row per partition (keep this)
 
         // TODO 2: Quicksort the smaller part (lo to lt - 1).
+        quickSort(arr, lo, lt - 1);
 
         // TODO 3: Quicksort the bigger part (gt + 1 to hi).
+        quickSort(arr, gt + 1, hi);
 
     }
 
@@ -68,7 +71,20 @@ public class QuickSort3Way implements SortAlgorithm {
     //
     // Use only arr.get, arr.less and arr.swap, so the visualizer counts your work.
     private int[] partition(SortArray arr, int lo, int hi) {
-
-        return new int[] {lo, hi};   // DELETE this line once you've written partition.
+        Item pivot = arr.get(lo);
+        int lt = lo, i = lo + 1, gt = hi;
+        while (i <= gt) {
+            if (arr.less(arr.get(i), pivot)) {
+                arr.swap(lt, i);
+                lt++;
+                i++;
+            } else if (arr.less(pivot, arr.get(i))) {
+                arr.swap(i, gt);
+                gt--;
+            } else {
+                i++;
+            }
+        }
+        return new int[] {lt, gt};
     }
 }
